@@ -140,7 +140,7 @@ namespace AppDraw {
     centrer(p, spist, maal, AppConfig::FONT_FORSIDE.dagensTal, AppConfig::DAGSTAL_Y,
             AppConfig::HVID, AppConfig::GRAA_TEKST, 92);
     const bool fejl = strcmp(app.besked, "Kunne ikke gemme") == 0;
-    centrer(p, fejl ? "Gemmefejl" : "kcal spist", "", AppConfig::FONT_FORSIDE.kcalTekst,
+    centrer(p, fejl ? "Gemmefejl" : "kcal indtaget", "", AppConfig::FONT_FORSIDE.kcalTekst,
             AppConfig::KCAL_TEKST_Y, fejl ? AppConfig::FEJL : AppConfig::HVID, AppConfig::HVID, 86);
     formaterDansk(app.data.kalorier.ugentligtMaal, ugeMaal, sizeof(ugeMaal));
     snprintf(uge, sizeof(uge), "Ugentligt mål: %lu/", static_cast<unsigned long>(tal.spistDenneUge));

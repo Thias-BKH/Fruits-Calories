@@ -25,7 +25,7 @@ namespace AppConfig {
   constexpr uint8_t FONT_MIN = 9;
   constexpr TekstStoerrelser FONT_FORSIDE{
     16, // Tallene i midten.
-    10, // "kcal spist".
+    10, // "kcal indtaget".
     9,  // "Ugentligt maal:".
     9   // Overskrift og ugetal paa samme linje.
   };

@@ -98,7 +98,7 @@ Et langt, roligt tryk på cirka **0,8 sekund** går tilbage og annullerer en kla
 I browseren bruges **↑ / ↓ / Enter / Escape** eller de tilsvarende testknapper.
 Der er ingen berøringsstyring på den virtuelle skærm.
 
-Forsiden viser **spiste kalorier i dag / dagsmål** med teksten **kcal spist**.
+Forsiden viser **spiste kalorier i dag / dagsmål** med teksten **kcal indtaget**.
 Tallet og ringen starter på 0 og stiger efter Accepter. Ved dagsmålet er ringen
 fuld; tallet kan fortsætte over målet. Ugens tal viser spiste kalorier i forhold til ugemålet.
 Dagsmålet beregnes som ugemålet delt med syv. Startværdier er **14.000 kcal pr. uge,
