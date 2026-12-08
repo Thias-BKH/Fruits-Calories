@@ -4,19 +4,22 @@ Prototype til genkendelse af **æble og banan** og registrering af kalorier efte
 brugerens bekræftelse. Den rigtige Edge Impulse-model kan nu testes med eget
 kamera eller fotos på **localhost uden tilsluttet ESP32 eller skærm**.
 
-Den planlagte hardware er ét **ESP32-WROOM-32-kort**, en **128 × 160-skærm uden touch**
+Prototypens hardware er ét **ESP32-WROOM-32-kort**, en **128 × 160-skærm uden touch**
 og **én sidebetjening med swipe op/ned og kort tryk**. Det nye design og
 betjeningsflow er implementeret i den fælles kode til localhost og ESP32.
 
 ## Aktuel status
+
+Opdateret 8. december 2026.
 
 | Del | Status |
 | --- | --- |
 | Foto og kamera på localhost | Implementeret. Kameraet kan åbnes, og egne fotos kan vælges. |
 | Billedgenkendelse på computeren | Den medfølgende RGB-model 1.0.8 kører lokalt. Både æble og banan er afprøvet med egne kamerabilleder. |
 | Afvis / Accepter | Implementeret. En scanning er et forslag, indtil den accepteres. |
-| Nyt design og navigation | Implementeret: sideindikator, markeret valg, swipe op/ned og kort tryk. Ét tryk på Gem gemmer mål eller lysstyrke. |
-| Samlet ESP32-firmware | Kompileret med det nye design og modellen. Fysisk skærm, sensorinput og modelkørsel på kortet mangler stadig afprøvning. |
+| Skærmdesign | Afprøvet på den fysiske skærm; layoutet virker og ser korrekt ud. Procenterne over og under den valgte lysstyrke er gjort lysere. |
+| Navigation | Swipe op vælger Accepter/Nulstil; swipe ned vælger Afvis/Fortryd. Pilene følger retningen. Ét tryk på Gem gemmer mål eller lysstyrke. |
+| Samlet ESP32-firmware | Kompileret med designet og modellen. En samlet fysisk test af fotooverførsel, modelkørsel og bekræftelse er endnu ikke dokumenteret. |
 
 ## Test med dit eget kamera eller foto på localhost
 
@@ -106,6 +109,12 @@ Menupunktet **Registrer kalorier** åbner ugemålet, som i designreferencen.
 **Afvis** og **Fortryd** er sikre standardvalg. Et nyt billede registrerer aldrig
 kalorier automatisk. Prøv igen genbruger heller ikke det forrige billede automatisk.
 
+På lysstyrkesiden vises det valgte procenttal i hvidt og naboværdierne, fx
+**80 % og 70 % omkring 75 %**, i en lysere gråtone. Naboværdiernes farve er
+`AppConfig::rgb(100, 100, 100)` i [app_visning.h](KalorieApp/app_visning.h).
+Gem ændringer for at opdatere localhost-previewet; upload koden igen for at
+opdatere den fysiske skærm.
+
 ## ESP32-version og byggeopsætning
 
 ESP32-programmet samler skærm, billedmodtagelse via Wi-Fi, Edge Impulse og
@@ -126,7 +135,8 @@ Den samlede version er kompileret med følgende opsætning:
 4. Vælg **ESP32 Dev Module**, **Flash Size: 4MB (32Mb)** og
    **Partition Scheme: Huge APP (3MB No OTA/1MB SPIFFS)** til et kort med 4 MB flash.
    Standardens 1,3 MB programpartition er for lille til modellen og Wi-Fi sammen med appen.
-5. Kompilér med **Verify**. Upload og afprøvning på jeres fysiske opstilling udestår.
+5. Kompilér med **Verify**, og upload til kortet. Skærmdesignet er allerede
+   afprøvet fysisk; upload igen efter ændringer af pile, farver eller betjening.
 
 Ved senere hardwaretest sender telefonen billeder til ESP32 via netværket
 **FruitClassifier**, kode **fruit1234**, og siden **http://192.168.4.1**.
@@ -180,8 +190,11 @@ ESP32-programmet er kompileret med Arduino-ESP32 3.3.12 og Huge APP.
 
 Det nye layout er visuelt kontrolleret med appens faktiske RGB565-rendering.
 Navigation, direkte Gem, annullering og nulstilling er testet med sanitizer.
-Næste trin er at afprøve den samlede løsning på kortet.
-**Der er endnu ikke foretaget fysisk test af den samlede ESP32-version.**
+**Skærmdesignet er desuden afprøvet på den fysiske skærm og vurderet til at virke
+og se korrekt ud.** Dette blev bekræftet 8. december 2026.
+
+Næste trin er at dokumentere en samlet test på kortet af
+**foto → genkendelse → Afvis/Accepter → korrekt registrering efter genstart**.
 Modelkørsel, fri RAM, knapbetjening under Wi-Fi og gentagne fotos skal kontrolleres
 på udstyret. Serial Monitor (115200 baud) viser modelresultater, fejlkoder,
 fri heap og største ledige hukommelsesblok. En modelfejl giver ingen registrering.
