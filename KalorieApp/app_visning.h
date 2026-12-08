@@ -198,14 +198,14 @@ namespace AppDraw {
       const unsigned lys = app.kladde;
       if (lys < AppConfig::MAX_LYS) {
         snprintf(tal, sizeof(tal), "%u%%", lys+AppConfig::LYS_TRIN);
-        centrer(p, tal, "", 13, 48, AppConfig::DEMPET);
+        centrer(p, tal, "", 13, 48, AppConfig::rgb(100, 100, 100));
       }
       kort(p, 15, 56, 98, 27, 7, AppConfig::VAERDI_FELT);
       snprintf(tal, sizeof(tal), "%u%%", lys);
       centrer(p, tal, "", 20, 77);
       if (lys > AppConfig::MIN_LYS) {
         snprintf(tal, sizeof(tal), "%u%%", lys-AppConfig::LYS_TRIN);
-        centrer(p, tal, "", 13, 99, AppConfig::DEMPET);
+        centrer(p, tal, "", 13, 99, AppConfig::rgb(100, 100, 100));
       }
     }
     knap(p, 15, 118, 98, "Gem", true, false, app.trykFeedback);
