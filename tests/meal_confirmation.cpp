@@ -33,8 +33,8 @@ int main() {
 
   assert(scan(app, "Banan"));
   TouchRouting routing;
-  routing.handle({Input::SwipeNed, 1}, app, 1300);
-  routing.handle({Input::SwipeNed, 1}, app, 1310);  // Et langt swipe maa kun flytte en knap.
+  routing.handle({Input::SwipeOp, 1}, app, 1300);
+  routing.handle({Input::SwipeOp, 1}, app, 1310);  // Et langt swipe maa kun flytte en knap.
   assert(app.fokus == Fokus::Gem);
   routing.handle({Input::Tryk, 2}, app, 1400);
   assert(app.data.kalorier.spistIDag == 106 && app.skalGemmes && !app.forslag.aktiv);

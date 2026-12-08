@@ -223,7 +223,7 @@ namespace AppDraw {
     knap(p, 69, 118, 44, "Nulstil", false, !fortryd, app.trykFeedback, true);
     centrer(p, fortryd ? "Swipe: Vælg | Tryk: Fortryd" : "Swipe: Vælg | Tryk: Nulstil", "", 9, 155,
             AppConfig::GRAA_TEKST, AppConfig::GRAA_TEKST, 124);
-    sidebetjening(p, !fortryd, fortryd);
+    sidebetjening(p, fortryd, !fortryd);
   }
 
   inline void maaltid(uint16_t* p, const KalorieAppModel& app) {
@@ -238,7 +238,7 @@ namespace AppDraw {
     knap(p, 15, 118, 43, "Afvis", false, !accepter, app.trykFeedback);
     knap(p, 66, 118, 53, "Accepter", true, accepter, app.trykFeedback);
     centrer(p, accepter ? "Tryk: Accepter" : "Tryk: Afvis", "", 10, 155, AppConfig::GRAA_TEKST);
-    sidebetjening(p, accepter, !accepter);
+    sidebetjening(p, !accepter, accepter);
   }
 
   inline void scanFejl(uint16_t* p, const KalorieAppModel& app) {

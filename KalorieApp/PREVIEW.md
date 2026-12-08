@@ -75,7 +75,7 @@ i projektmappen viser også denne vejledning, hvis du besøger port 5500.
 3. Vælg et foto af ét æble eller én banan, og tryk **Scan foto**. Alternativt:
    **Åbn kamera → tillad kameraadgang → Tag billede og scan**.
 4. Hold frugten midt i billedet. Det viste kvadratiske udsnit er dét, modellen ser.
-5. Kontrollér frugt og kcal på den virtuelle skærm. Brug **↓ → Enter** for Accepter,
+5. Kontrollér frugt og kcal på den virtuelle skærm. Brug **↑ → Enter** for Accepter,
    **Enter** direkte for Afvis eller **Escape** for at afvise.
 
 Det er **jeres rigtige RGB-model 1.0.8**, som kører på computeren. Billedet
@@ -96,7 +96,7 @@ Knapperne **Simulér scanning: Æble** og **Banan** åbner samme bekræftelsessi
 med faste testresultater. Foto/kamera-sektionen kører den rigtige model.
 
 - **Afvis** er valgt fra start. Enter afviser og ændrer ikke dagens kalorier.
-- Swipe ned (↓) til **Accepter**, og tryk Enter for at registrere.
+- Swipe op (↑) til **Accepter**, og tryk Enter for at registrere.
 - Escape afviser også. Resultatet kan kun accepteres én gang.
 - Standardportionens gram og kcal står på skærmen. Kameraet måler ingen vægt.
 - **Baggrund** og **Usikkert resultat** viser fejlflowet uden at tilføje kalorier.

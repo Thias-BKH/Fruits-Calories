@@ -24,9 +24,9 @@ int main(int argc, char** argv) {
   app=base;app.side=Side::Ugemaal;app.kladde=14000;save("05-ugemaal",app);
   app=base;app.side=Side::Lysstyrke;app.kladde=75;save("06-lysstyrke",app);
   app=base;app.side=Side::Nulstil;app.fokus=Fokus::Fortryd;save("07-fortryd",app);
-  app.input(Input::SwipeNed,3);save("08-nulstil",app);
+  app.input(Input::SwipeOp,3);save("08-nulstil",app);
   app=base;FrugtKalorier::modtag(app,"Æble",.95f,4);save("09-aeble-afvis",app);
-  app=base;FrugtKalorier::modtag(app,"Banan",.95f,5);app.input(Input::SwipeNed,6);save("10-banan-accepter",app);
+  app=base;FrugtKalorier::modtag(app,"Banan",.95f,5);app.input(Input::SwipeOp,6);save("10-banan-accepter",app);
   app=base;FrugtKalorier::modtag(app,"Background",.95f,7);save("11-ingen-frugt",app);
   app=base;FrugtKalorier::modtag(app,"Æble",.4f,8);save("12-usikker",app);
 }

@@ -89,8 +89,8 @@ class KalorieAppModel {
       return;
     }
     if (side == Side::Maaltid) {
-      if (event == Input::SwipeOp) fokus = Fokus::Fortryd;
-      if (event == Input::SwipeNed) fokus = Fokus::Gem;
+      if (event == Input::SwipeOp) fokus = Fokus::Gem;
+      if (event == Input::SwipeNed) fokus = Fokus::Fortryd;
       if (event == Input::Tryk) {
         const bool accepter = forslag.aktiv && fokus == Fokus::Gem;
         const uint32_t kcal = forslag.kcal;
@@ -122,8 +122,8 @@ class KalorieAppModel {
 
     // Nulstil har bekraeftelse og starter paa Fortryd, saa et enkelt tryk er ufarligt.
     if (side == Side::Nulstil) {
-      if (event == Input::SwipeOp) fokus = Fokus::Fortryd;
-      if (event == Input::SwipeNed) fokus = Fokus::Gem;
+      if (event == Input::SwipeOp) fokus = Fokus::Gem;
+      if (event == Input::SwipeNed) fokus = Fokus::Fortryd;
       if (event == Input::Tryk) {
         if (fokus == Fokus::Gem) {
           data.kalorier.spistIDag = 0;

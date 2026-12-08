@@ -61,8 +61,8 @@ Forbind telefonen til **FruitClassifier**, kode **fruit1234**, og åbn
 **http://192.168.4.1**. Tag/vælg et foto af ét æble eller én banan og tryk **Scan frugt**.
 ESP32 kører modellen og viser frugt, kcal og den faste standardportion.
 
-**Afvis** er valgt fra start. Swipe ned til **Accepter** og tryk kort for at registrere.
-Swipe op markerer Afvis igen. Gentagne swipes i samme retning ændrer ikke valget.
+**Afvis** er valgt fra start. Swipe op til **Accepter** og tryk kort for at registrere.
+Swipe ned markerer Afvis igen. Gentagne swipes i samme retning ændrer ikke valget.
 Afvis eller langt tilbage-tryk tilføjer intet. Et nyt billede kan ikke erstatte
 et forslag, mens du er ved at bekræfte det. Forslaget gemmes ikke ved genstart.
 
@@ -83,7 +83,7 @@ Baggrund, ukendte klasser og sikkerhed under 60 % giver besked om at prøve igen
   at indstille ugemålet og lysstyrken.
 - **Gem:** På ugemål og lysstyrke gemmer ét kort tryk kladden. Et langt tryk
   annullerer. Der er kun én Gem-knap på disse sider.
-- **Nulstil:** Op vælger Fortryd, ned vælger Nulstil. Kort tryk udfører valget.
+- **Nulstil:** Op vælger Nulstil, ned vælger Fortryd. Kort tryk udfører valget.
 - **Prøv igen:** Kort tryk vender tilbage, så et nyt billede kan tages; swipe ignoreres.
 
 Et swipe udløser ikke samtidig et klik ved slip. Et langt tilbage-tryk udløser

@@ -7,6 +7,20 @@
 
 int main() {
   KalorieAppModel app;
+  // Pilen skal vise den retning, der faktisk flytter til det andet valg.
+  auto checkArrows = [&](bool op) {
+    std::vector<uint16_t> frame(128*160);
+    tegnApp(frame.data(), app);
+    auto lys = [&](int startY) {
+      unsigned sum = 0;
+      for (int y=startY; y<startY+5; ++y) for (int x=118; x<=125; ++x) {
+        const uint16_t pixel=frame[y*128+x];
+        sum += (pixel>>11) + ((pixel>>5)&63) + (pixel&31);
+      }
+      return sum;
+    };
+    assert(op ? lys(68)>lys(87) : lys(68)<lys(87));
+  };
   assert(app.data.kalorier.ugentligtMaal == 14000);
   assert(app.data.kalorier.spistIDag == 0 && app.data.lysstyrke == 75);
   assert(beregnKalorier(app.data.kalorier).tilbageIDag == 2000);
@@ -43,16 +57,21 @@ int main() {
   assert(app.side == Side::Forside);
 
   assert(FrugtKalorier::modtag(app, "Æble", .95f, 30));
-  app.input(Input::SwipeNed, 31);
-  app.input(Input::SwipeNed, 32);
-  assert(app.fokus == Fokus::Gem);  // Samme retning vender ikke tilbage til Afvis.
-  app.input(Input::SwipeOp, 33);
-  app.input(Input::SwipeOp, 34);
   assert(app.fokus == Fokus::Fortryd);
+  checkArrows(true);
+  app.input(Input::SwipeOp, 31);
+  app.input(Input::SwipeOp, 32);
+  assert(app.fokus == Fokus::Gem);  // Samme retning vender ikke tilbage til Afvis.
+  assert(app.data.kalorier.spistIDag == 0 && !app.skalGemmes);
+  checkArrows(false);
+  app.input(Input::SwipeNed, 33);
+  app.input(Input::SwipeNed, 34);
+  assert(app.fokus == Fokus::Fortryd);
+  checkArrows(true);
   app.input(Input::Tryk, 35);
   assert(app.data.kalorier.spistIDag == 0 && !app.skalGemmes);
   assert(FrugtKalorier::modtag(app, "Banan", .95f, 36));
-  app.input(Input::SwipeNed, 37);
+  app.input(Input::SwipeOp, 37);
   app.input(Input::Tryk, 38);
   assert(app.data.kalorier.spistIDag == 106);
   assert(beregnKalorier(app.data.kalorier).groentAfBaren > 0);
@@ -71,10 +90,13 @@ int main() {
   app.input(Input::SwipeNed, 42);
   app.input(Input::Tryk, 43);
   assert(app.side == Side::Nulstil && app.fokus == Fokus::Fortryd);
+  checkArrows(true);
   app.input(Input::Tryk, 44);
   assert(app.data.kalorier.spistIDag == 3000 && !app.skalGemmes);
   app.input(Input::Tryk, 45);
-  app.input(Input::SwipeNed, 46);
+  app.input(Input::SwipeOp, 46);
+  assert(app.data.kalorier.spistIDag == 3000 && !app.skalGemmes);
+  checkArrows(false);
   app.input(Input::Tryk, 47);
   assert(app.data.kalorier.spistIDag == 0 && app.data.kalorier.ugentligtMaal == 14100);
 

@@ -56,7 +56,7 @@ Live Server alene kan ikke køre C++-modellen.
    og skaleres til **96 × 96 RGB-pixels** og behandles af modellen på computeren.
 3. Kontrollér **frugttype, beregnede kcal og standardportion i gram** på den
    virtuelle skærm. **Vis modellens vurdering** viser scores for alle tre klasser.
-4. **Afvis er valgt fra start.** Brug **↓** eller knappen **Swipe ned** for at markere
+4. **Afvis er valgt fra start.** Brug **↑** eller knappen **Swipe op** for at markere
    **Accepter**, og bekræft med **Enter** eller **Tryk**.
 5. Først ved accept opdateres dagens kalorier, ugens total og ringen.
 
@@ -87,8 +87,8 @@ en nedtonet pil betyder, at den retning ikke ændrer valget.
 | Indstillinger | Flyt mellem rækker og Tilbage | Åbn markeret punkt |
 | Ugentligt mål | Ændr med 100 kcal | Gem med ét tryk |
 | Lysstyrke | Ændr med 5 procentpoint | Gem med ét tryk |
-| Bekræft måltid | Op: Afvis · Ned: Accepter | Udfør det markerede valg |
-| Nulstil data | Op: Fortryd · Ned: Nulstil | Udfør det markerede valg |
+| Bekræft måltid | Op: Accepter · Ned: Afvis | Udfør det markerede valg |
+| Nulstil data | Op: Nulstil · Ned: Fortryd | Udfør det markerede valg |
 | Ingen frugt / usikker genkendelse | Ingen ændring | Prøv igen: tilbage, klar til et nyt billede |
 
 Et langt, roligt tryk på cirka **0,8 sekund** går tilbage og annullerer en kladde.

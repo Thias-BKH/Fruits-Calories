@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory(prefix="kalorie-reload-test-") as temp:
     try:
         first = engine.frame("apple")
         assert not first["error"] and first["state"]["pending"]
-        engine.frame("down")
+        engine.frame("up")
         (project / "app_indstillinger.h").touch()
         rebuilt = engine.frame()
         assert not rebuilt["error"] and rebuilt["revision"] == first["revision"] + 1
