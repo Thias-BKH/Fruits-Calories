@@ -38,7 +38,6 @@ int main() {
     else if (action == "up") app.input(Input::SwipeOp, now);
     else if (action == "down") app.input(Input::SwipeNed, now);
     else if (action == "press") app.input(Input::Tryk, now);
-    else if (action == "back") app.input(Input::Tilbage, now);
     else if (action == "add" || action == "apple") FrugtKalorier::modtag(app, "Æble", .95f, now);
     else if (action == "banana") FrugtKalorier::modtag(app, "Banan", .91f, now);
     else if (action == "background") FrugtKalorier::modtag(app, "Background", .98f, now);

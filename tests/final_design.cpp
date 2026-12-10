@@ -36,17 +36,19 @@ int main() {
   app.gemningFaerdig(true, 5);
   app.input(Input::Tryk, 6);
   app.input(Input::SwipeNed, 7);
-  app.input(Input::Tilbage, 8);
-  assert(app.data.kalorier.ugentligtMaal == 14100 && !app.skalGemmes);
+  assert(app.kladde == 14000 && app.data.kalorier.ugentligtMaal == 14100 && !app.skalGemmes);
+  app.input(Input::SwipeOp, 8);  // Kladden kan swipes tilbage og gemmes uaendret.
+  app.input(Input::Tryk, 8);
+  assert(app.side == Side::Indstillinger && app.data.kalorier.ugentligtMaal == 14100);
+  app.gemningFaerdig(true, 8);
 
   app.input(Input::SwipeNed, 9);
   app.input(Input::Tryk, 10);
   assert(app.side == Side::Lysstyrke && app.kladde == 75);
   app.input(Input::SwipeNed, 11);
   assert(app.aktivLysstyrke() == 70 && app.data.lysstyrke == 75);
-  app.input(Input::Tilbage, 12);
+  app.input(Input::SwipeOp, 12);
   assert(app.aktivLysstyrke() == 75 && !app.skalGemmes);
-  app.input(Input::Tryk, 13);
   app.input(Input::SwipeOp, 14);
   app.input(Input::Tryk, 15);
   assert(app.data.lysstyrke == 80 && app.side == Side::Indstillinger && app.skalGemmes);
@@ -115,5 +117,5 @@ int main() {
     tegnApp(pixels.data()+1,app);
     assert(pixels.front() == 0x1234 && pixels.back() == 0x1234);
   }
-  std::cout << "PASS: single-press save, cancellation, bounded selection, increasing calorie progress, retry and rendering\n";
+  std::cout << "PASS: single-press save, unsaved drafts, bounded selection, increasing calorie progress, retry and rendering\n";
 }

@@ -19,11 +19,6 @@ namespace TouchConfig {
   constexpr uint32_t START_DELAY = 25;    // En ny finger skal vaere stabil lidt foer start.
   constexpr uint32_t SAMPLE_MS = 12;      // Aflaeses uafhaengigt af skaermens tegning.
 
-  // Langt, roligt tryk giver Tilbage. Efter et swipe udloeses der ikke langt tryk.
-  constexpr bool BRUG_LANGT_TRYK = true;
-  constexpr uint32_t LANGT_TRYK_MS = 800;
-  constexpr float LANGT_TRYK_MAX_TRAVEL = 0.30f;
-
   // Menuen flyttes en raekke pr. fysisk swipe. Vaerdiredigering bruger alle scrolltrin.
   constexpr bool MENU_ET_TRIN_PR_SWIPE = true;
 

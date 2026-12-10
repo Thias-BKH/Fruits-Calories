@@ -57,14 +57,13 @@ void laesComputer() {
     if (c == 'u' || c == 'U') app.input(Input::SwipeOp, millis());
     if (c == 'd' || c == 'D') app.input(Input::SwipeNed, millis());
     if (c == 'p' || c == 'P') app.input(Input::Tryk, millis());
-    if (c == 'b' || c == 'B') app.input(Input::Tilbage, millis());
     if (c == '+' || c == 's') FrugtKalorier::modtag(app, "Æble", .95f, millis());
     if (c == 'f') FrugtKalorier::modtag(app, "Banan", .91f, millis());
     if (c == 'x') FrugtKalorier::modtag(app, "Background", .98f, millis());
     // Manuelle testkommandoer, indtil telefon/ur giver datoen.
     if (c == 'n') app.nyDag(millis());
     if (c == 'v') app.nyUge(millis());
-    if (c == '?') Serial.println("u=op, d=ned, p=tryk, b=tilbage, s/+=test-aeble, f=test-banan, x=baggrund, n=ny dag, v=ny uge");
+    if (c == '?') Serial.println("u=op, d=ned, p=tryk, s/+=test-aeble, f=test-banan, x=baggrund, n=ny dag, v=ny uge");
   }
 }
 

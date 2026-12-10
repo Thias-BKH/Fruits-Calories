@@ -75,19 +75,17 @@ Baggrund, ukendte klasser og sikkerhed under 60 % giver besked om at prøve igen
 
 - **Kort tryk:** Vælg/åbn den markerede handling.
 - **Swipe op eller ned:** Flyt markeringen i menuen eller ændr tallet på en indstillingsside.
-- **Langt, roligt tryk i cirka 0,8 sekund:** Tilbage/annuller.
 - **På forsiden:** Et tryk eller swipe åbner indstillingerne.
 - **I menuen:** Ét fysisk swipe flytter én række. Der er tre menupunkter og en lille
   Tilbage-mulighed nederst.
 - **I et talfelt:** Et langt swipe kan give flere værditrin. Det gør det lettere
   at indstille ugemålet og lysstyrken.
-- **Gem:** På ugemål og lysstyrke gemmer ét kort tryk kladden. Et langt tryk
-  annullerer. Der er kun én Gem-knap på disse sider.
+- **Gem:** På ugemål og lysstyrke gemmer ét kort tryk kladden. Der er kun én
+  Gem-knap på disse sider. Vil du fortryde, så swipe tilbage til den gamle værdi og gem.
 - **Nulstil:** Op vælger Nulstil, ned vælger Fortryd. Kort tryk udfører valget.
 - **Prøv igen:** Kort tryk vender tilbage, så et nyt billede kan tages; swipe ignoreres.
 
-Et swipe udløser ikke samtidig et klik ved slip. Et langt tilbage-tryk udløser
-heller ikke et ekstra klik, når fingeren løftes.
+Et swipe udløser ikke samtidig et klik ved slip.
 
 ## 4. Hvordan knapkode og skærmkode er samlet
 
@@ -129,7 +127,6 @@ constexpr float SMOOTHING = 0.40f;
 gennem alle menurækkerne. Sæt den til `false`, hvis I vil bruge hvert scrolltrin
 til menuen, ligesom den oprindelige knapfil udskriver hvert trin.
 
-`BRUG_LANGT_TRYK` slår tilbagegestussen til/fra, og `LANGT_TRYK_MS` ændrer dens tid.
 Slip-forsinkelsen medregnes ikke i fingerens tryktid, så korte tryk bliver vurderet
 ud fra den faktiske kontakt.
 

@@ -28,7 +28,9 @@ int main() {
   app.input(Input::Tryk, 1100);  // Et utilsigtet tryk paa standardsiden afviser.
   assert(!app.forslag.aktiv && app.data.kalorier.spistIDag == 0 && !app.skalGemmes);
   assert(scan(app));
-  app.input(Input::Tilbage, 1200);
+  app.input(Input::SwipeOp, 1199);
+  app.input(Input::SwipeNed, 1200);  // Tilbage til Afvis foer trykket.
+  app.input(Input::Tryk, 1201);
   assert(app.side == Side::Forside && !app.forslag.aktiv && !app.skalGemmes);
 
   assert(scan(app, "Banan"));
@@ -42,9 +44,12 @@ int main() {
   app.input(Input::Tryk, 1402);
   assert(app.data.kalorier.spistIDag == 106);  // Gentagne tryk maa ikke registrere igen.
   app.gemningFaerdig(true, 1500);
-  app.input(Input::Tilbage, 1501);
-  app.input(Input::Tilbage, 1502);
-  assert(app.side == Side::Forside);
+  assert(app.side == Side::Ugemaal);  // De to ekstra tryk aabnede menuen og ugemaalet.
+  app.input(Input::Tryk, 1501);       // Gem uaendret maal og vend tilbage til menuen.
+  for (uint32_t i = 0; i < 3; ++i) app.input(Input::SwipeNed, 1502 + i);
+  app.input(Input::Tryk, 1505);       // Menuens Tilbage-raekke.
+  assert(app.side == Side::Forside && app.data.kalorier.spistIDag == 106);
+  app.gemningFaerdig(true, 1506);
   DataFormat::pak(app.data, saved);
   KalorieAppModel restarted;
   assert(DataFormat::pakUd(saved, restarted.data));
@@ -108,7 +113,7 @@ int main() {
   animation.tegn(screen.data(), rendered, 100);
   animation.tegn(screen.data(), rendered, 500);
   assert(!animation.erAktiv());
-  rendered.input(Input::Tilbage, 600);
+  rendered.input(Input::Tryk, 600);  // Standardvalget Afvis.
   rendered.visScanFejl("Ingen kendt frugt");
   animation.nulstil();
   animation.tegn(screen.data(), rendered, 700);

@@ -15,7 +15,7 @@ class TouchSliderModel {
   float getPosition() const { return position; }
   bool harFinger() const { return touching; }
 
-  // Emit kaldes en gang pr. click/scrolltrin/langt tryk med samme gesture-ID under samme beroering.
+  // Emit kaldes en gang pr. click/scrolltrin med samme gesture-ID under samme beroering.
   template<class Emit>
   void update(const float* raw, uint32_t now, Emit emit) {
     float totalWeight = 0, weightedPosition = 0, strongestChange = 0;
@@ -36,7 +36,7 @@ class TouchSliderModel {
       if (!touching) {
         if (!candidateStarted) { candidateStart = now; candidateStarted = true; }
         if (now - candidateStart >= TouchConfig::START_DELAY) {
-          touching = true; hasScrolled = false; hasHeld = false;
+          touching = true; hasScrolled = false;
           touchStartTime = now;
           position = measured; startPosition = measured; scrollAnchor = measured; maxTravel = 0;
           ++gesture;
@@ -48,7 +48,6 @@ class TouchSliderModel {
       position = position * (1.0f - TouchConfig::SMOOTHING) + measured * TouchConfig::SMOOTHING;
       float travel = fabsf(position - startPosition);
       if (travel > maxTravel) maxTravel = travel;
-      if (hasHeld) return;
 
       while (position < scrollAnchor - TouchConfig::SCROLL_STEP) {
         emit(TouchEvent{Input::SwipeOp, gesture});
@@ -58,18 +57,12 @@ class TouchSliderModel {
         emit(TouchEvent{Input::SwipeNed, gesture});
         scrollAnchor += TouchConfig::SCROLL_STEP; hasScrolled = true;
       }
-
-      if (TouchConfig::BRUG_LANGT_TRYK && !hasScrolled
-          && maxTravel < TouchConfig::LANGT_TRYK_MAX_TRAVEL
-          && now - touchStartTime >= TouchConfig::LANGT_TRYK_MS) {
-        emit(TouchEvent{Input::Tilbage, gesture}); hasHeld = true;
-      }
     } else {
       candidateStarted = false;
       if (touching && now - lastContact > TouchConfig::RELEASE_DELAY) {
         // Release-delay medregnes ikke i fingerens faktiske tryktid.
         uint32_t duration = lastContact - touchStartTime;
-        if (!hasScrolled && !hasHeld && duration < TouchConfig::TAP_MAX_TIME
+        if (!hasScrolled && duration < TouchConfig::TAP_MAX_TIME
             && maxTravel < TouchConfig::TAP_MAX_TRAVEL) emit(TouchEvent{Input::Tryk, gesture});
         touching = false;
       }
@@ -78,7 +71,7 @@ class TouchSliderModel {
 
  private:
   float baseline[TouchConfig::FELTER] = {};
-  bool touching = false, candidateStarted = false, hasScrolled = false, hasHeld = false;
+  bool touching = false, candidateStarted = false, hasScrolled = false;
   float position = 0, startPosition = 0, scrollAnchor = 0, maxTravel = 0;
   uint32_t touchStartTime = 0, lastContact = 0, candidateStart = 0, gesture = 0;
 };

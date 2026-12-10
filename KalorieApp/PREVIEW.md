@@ -22,7 +22,7 @@ ved en genbygning. Korte statusbeskeder og trykfeedback starter ikke forfra.
 Hvis der er en fejl i koden, viser siden fejlbeskeden og det senest fungerende
 design. Ret fejlen og gem igen.
 
-Browserens knapper og **↑ / ↓ / Enter / Escape** efterligner sidebetjeningens swipe og tryk.
+Browserens knapper og **↑ / ↓ / Enter** efterligner sidebetjeningens swipe og tryk.
 **+** simulerer et æbleforslag; tallet registreres først efter **Accepter**. Musen bruges til previewets betjeningsknapper; der er
 ikke tilføjet berøringsstyring direkte på den virtuelle skærm.
 
@@ -31,7 +31,7 @@ ikke tilføjet berøringsstyring direkte på den virtuelle skærm.
 - Forsidens tal og ring starter på 0 og stiger med accepterede kcal (kcal indtaget).
 - Swipe flytter markeringen; en nedtonet pil ved højre kant angiver en grænse.
 - På ugemål og lysstyrke ændrer swipe værdien. **Ét tryk gemmer**.
-- **Escape/Tilbage** annullerer en ændring. På kortet bruges langt tryk.
+- Der er ingen tilbage-gestus. Brug menuens Tilbage-række.
 - **Prøv igen** forlader fejlbeskeden og gør klar til et nyt foto/kamerabillede.
 - Standardværdier: 14.000 kcal pr. uge, 0 registreret, 75 % lysstyrke.
 
@@ -76,7 +76,7 @@ i projektmappen viser også denne vejledning, hvis du besøger port 5500.
    **Åbn kamera → tillad kameraadgang → Tag billede og scan**.
 4. Hold frugten midt i billedet. Det viste kvadratiske udsnit er dét, modellen ser.
 5. Kontrollér frugt og kcal på den virtuelle skærm. Brug **↑ → Enter** for Accepter,
-   **Enter** direkte for Afvis eller **Escape** for at afvise.
+   eller **Enter** direkte for Afvis.
 
 Det er **jeres rigtige RGB-model 1.0.8**, som kører på computeren. Billedet
 beskæres i midten og skaleres til 96 × 96 RGB-pixels, ligesom på telefonens
@@ -97,7 +97,7 @@ med faste testresultater. Foto/kamera-sektionen kører den rigtige model.
 
 - **Afvis** er valgt fra start. Enter afviser og ændrer ikke dagens kalorier.
 - Swipe op (↑) til **Accepter**, og tryk Enter for at registrere.
-- Escape afviser også. Resultatet kan kun accepteres én gang.
+- Resultatet kan kun accepteres én gang.
 - Standardportionens gram og kcal står på skærmen. Kameraet måler ingen vægt.
 - **Baggrund** og **Usikkert resultat** viser fejlflowet uden at tilføje kalorier.
 - Et ventende forslag bliver ikke erstattet af endnu et simuleret resultat.

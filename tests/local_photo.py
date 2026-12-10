@@ -24,7 +24,8 @@ try:
     second = engine.scan(yellow)
     assert second["prediction"]["predictions"] != prediction["predictions"]  # Pixeldata bruges af den rigtige model.
     assert second["state"]["today"] == 0
-    engine.frame("back")
+    if second["state"]["pending"]:
+        engine.frame("press")  # Afvis det gule forslag.
     engine.frame("banana")
     try:
         engine.scan(black)

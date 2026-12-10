@@ -93,7 +93,7 @@
       <div class="screen-heading"><strong id="screen-name">Skærmvisning</strong><span>128 × 160 pixels</span></div>
       <div class="screen-stage">
         <div class="screen-frame">
-          <canvas id="screen" width="128" height="160" tabindex="0" aria-label="Simuleret skærm. Brug pil op, pil ned, Enter og Escape til at navigere."></canvas>
+          <canvas id="screen" width="128" height="160" tabindex="0" aria-label="Simuleret skærm. Brug pil op, pil ned og Enter til at navigere."></canvas>
         </div>
       </div>
       <div class="screen-options">
@@ -124,10 +124,9 @@
         <div class="navigation">
           <button type="button" data-action="up" aria-label="Swipe op"><span>↑ Op</span><kbd>↑</kbd></button>
           <button type="button" data-action="down" aria-label="Swipe ned"><span>↓ Ned</span><kbd>↓</kbd></button>
-          <button type="button" data-action="back" aria-label="Tilbage"><span>← Tilbage</span><kbd>Esc</kbd></button>
           <button type="button" data-action="press" class="primary" aria-label="Tryk"><span>Tryk</span><kbd>Enter</kbd></button>
         </div>
-        <p class="help">Piletaster efterligner swipe. Enter efterligner et tryk, og Escape går tilbage.</p>
+        <p class="help">Piletaster efterligner swipe. Enter efterligner et tryk.</p>
         <p class="help">Du kan også bruge knapperne her. Første swipe eller tryk åbner menuen.</p>
       </section>
 
@@ -479,7 +478,7 @@
     if (photoBusy) return;  // Tastetryk fra ventetiden maa ikke bekraefte et endnu uset resultat.
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.target.closest('input, select, textarea, button, a, summary, [contenteditable="true"]')) return;
-    const action = {ArrowUp:'up', ArrowDown:'down', Enter:'press', Escape:'back', '+':'add'}[event.key];
+    const action = {ArrowUp:'up', ArrowDown:'down', Enter:'press', '+':'add'}[event.key];
     if (!action || (event.repeat && !['up', 'down'].includes(action))) return;
     event.preventDefault();
     enqueue(action);

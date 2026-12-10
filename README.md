@@ -63,8 +63,7 @@ Live Server alene kan ikke køre C++-modellen.
    **Accepter**, og bekræft med **Enter** eller **Tryk**.
 5. Først ved accept opdateres dagens kalorier, ugens total og ringen.
 
-**Enter/Tryk direkte efter scanningen afviser** standardvalget. **Escape/Tilbage**
-afviser også. Et ventende forslag skal afsluttes, før et nyt billede kan scannes.
+**Enter/Tryk direkte efter scanningen afviser** standardvalget. Et ventende forslag skal afsluttes, før et nyt billede kan scannes.
 Baggrund, ukendte klasser og resultater under 60 % giver intet registrerbart forslag.
 
 Kameraet lukkes med **Luk kamera**. Fotos behandles i hukommelsen og gemmes ikke
@@ -94,8 +93,8 @@ en nedtonet pil betyder, at den retning ikke ændrer valget.
 | Nulstil data | Op: Nulstil · Ned: Fortryd | Udfør det markerede valg |
 | Ingen frugt / usikker genkendelse | Ingen ændring | Prøv igen: tilbage, klar til et nyt billede |
 
-Et langt, roligt tryk på cirka **0,8 sekund** går tilbage og annullerer en kladde.
-I browseren bruges **↑ / ↓ / Enter / Escape** eller de tilsvarende testknapper.
+Betjeningen bruger kun swipe og kort tryk. Menuen har en Tilbage-række nederst.
+I browseren bruges **↑ / ↓ / Enter** eller de tilsvarende testknapper.
 Der er ingen berøringsstyring på den virtuelle skærm.
 
 Forsiden viser **spiste kalorier i dag / dagsmål** med teksten **kcal indtaget**.
@@ -118,7 +117,7 @@ opdatere den fysiske skærm.
 ## ESP32-version og byggeopsætning
 
 ESP32-programmet samler skærm, billedmodtagelse via Wi-Fi, Edge Impulse og
-bekræftelsesflowet. Appen modtager swipe op/ned, kort tryk og langt tilbage-tryk
+bekræftelsesflowet. Appen modtager swipe op/ned og kort tryk
 fra sidebetjeningen. Den eksisterende sensordriver læser fem kapacitive felter;
 ledninger og følsomhed skal verificeres mod jeres fysiske sidebetjening. Det er
 separate sensorfelter, ikke berøring på skærmen.

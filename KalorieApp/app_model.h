@@ -82,7 +82,6 @@ class KalorieAppModel {
       trykFeedback = true;
       feedbackSlut = nu + AppConfig::TRYK_FEEDBACK_MS;
     }
-    if (event == Input::Tilbage) { tilbage(nu); return; }
 
     if (side == Side::ScanFejl) {
       if (event == Input::Tryk) side = Side::Forside;

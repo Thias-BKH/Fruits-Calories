@@ -14,7 +14,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = Path(__file__).resolve().parent
-ACTIONS = {"up", "down", "press", "back", "add", "apple", "banana", "background", "uncertain", "day", "week", "restart"}
+ACTIONS = {"up", "down", "press", "add", "apple", "banana", "background", "uncertain", "day", "week", "restart"}
 
 
 class PreviewEngine:

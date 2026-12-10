@@ -18,7 +18,7 @@ et trin pr. fysisk swipe, RGB-chunks, buffergrænser og rendering. `local_photo.
 på forskellige RGB-input, kontrollerer at pixeldata ændrer modellens scores,
 og at et ventende forslag ikke overskrives. Første modelbygning kan tage et par minutter.
 
-`final_design.cpp` kontrollerer direkte Gem med ét tryk, annullering, grænser for
+`final_design.cpp` kontrollerer direkte Gem med ét tryk, at kladder ikke gemmes før tryk, grænser for
 menu/valg, kalorieprogression fra 0 med fuld ring ved/over målet, nulstilling med bevaret mål og fejlskærmens Prøv igen.
 Alle skærmtyper tegnes med buffergrænsekontrol.
 

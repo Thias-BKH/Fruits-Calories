@@ -12,7 +12,6 @@ Globale data: 65360 bytes af 327680.
 Native softwaretests med address/undefined-sanitizer: BESTAAET.
 - Tryk, bounce, kort kontaktudfald og signalstoej
 - Swipe op/ned uden falsk klik ved slip
-- Langt tryk uden ekstra klik ved slip
 - millis()-rollover
 - Et menutrin pr. fysisk swipe og kontinuerlige trin i talfelter
 - Skift mellem Gem/Fortryd og talfelt uden utilsigtede ekstratrin
