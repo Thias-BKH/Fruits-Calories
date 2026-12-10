@@ -10,7 +10,7 @@ betjeningsflow er implementeret i den fælles kode til localhost og ESP32.
 
 ## Aktuel status
 
-Opdateret 8. december 2026.
+Opdateret 10. december 2026.
 
 | Del | Status |
 | --- | --- |
@@ -19,7 +19,8 @@ Opdateret 8. december 2026.
 | Afvis / Accepter | Implementeret. En scanning er et forslag, indtil den accepteres. |
 | Skærmdesign | Afprøvet på den fysiske skærm; layoutet virker og ser korrekt ud. Procenterne over og under den valgte lysstyrke er gjort lysere. |
 | Navigation | Swipe op vælger Accepter/Nulstil; swipe ned vælger Afvis/Fortryd. Pilene følger retningen. Ét tryk på Gem gemmer mål eller lysstyrke. |
-| Samlet ESP32-firmware | Kompileret med designet og modellen. En samlet fysisk test af fotooverførsel, modelkørsel og bekræftelse er endnu ikke dokumenteret. |
+| Evaluering af modellen | Offline og live evaluering gennemført, se [Evaluering](#evaluering). Int8-modellen rammer 86,6 % på testsættet og 70 % (21 ud af 30) i live test. |
+| Samlet ESP32-firmware | Kompileret med designet og modellen til ESP32-WROOM-32. Den live test af fotooverførsel og modelkørsel blev kørt på et ESP32-S3-kort (M5Stack AtomS3 Lite). Den færdige vedhæng-enhed med kameramodul er ikke samlet eller evalueret endnu. |
 
 ## Test med dit eget kamera eller foto på localhost
 
@@ -118,9 +119,11 @@ opdatere den fysiske skærm.
 
 ESP32-programmet samler skærm, billedmodtagelse via Wi-Fi, Edge Impulse og
 bekræftelsesflowet. Appen modtager swipe op/ned og kort tryk
-fra sidebetjeningen. Den eksisterende sensordriver læser fem kapacitive felter;
-ledninger og følsomhed skal verificeres mod jeres fysiske sidebetjening. Det er
-separate sensorfelter, ikke berøring på skærmen.
+fra sidebetjeningen. Sensordriveren læser fem kapacitive felter på **GPIO 32, 33, 4, 14 og 13**
+(GPIO 27 er skærmens CS-ben). Der genkendes to bevægelser, swipe op/ned og kort
+tryk. Følsomheden skal verificeres mod jeres fysiske sidebetjening. Det er
+separate sensorfelter, ikke berøring på skærmen. Events sendes fra sensoropgaven
+til appen via en FreeRTOS-kø, mens den serielle port bruges til test.
 
 Den samlede version er kompileret med følgende opsætning:
 
@@ -137,10 +140,15 @@ Den samlede version er kompileret med følgende opsætning:
 5. Kompilér med **Verify**, og upload til kortet. Skærmdesignet er allerede
    afprøvet fysisk; upload igen efter ændringer af pile, farver eller betjening.
 
-Ved senere hardwaretest sender telefonen billeder til ESP32 via netværket
+Telefonen sender billeder til ESP32 via netværket
 **FruitClassifier**, kode **fruit1234**, og siden **http://192.168.4.1**.
-Modellen kører da på ESP32, og resultatet skal bekræftes på enhedens skærm med
-betjeningsknappen. Det lokale Wi-Fi kræver ikke internet.
+Siden beskærer det centrale kvadrat og skalerer til 96 × 96 RGB. Modellen kører
+på ESP32, og resultatet bekræftes på enhedens skærm med sidebetjeningen. Det
+lokale Wi-Fi kræver ikke internet.
+
+**Bemærk.** `KalorieApp.ino` kan kun kompileres til et klassisk ESP32-kort
+(ESP32-WROOM-32). Den live test i [Evaluering](#evaluering) blev kørt på et
+ESP32-S3 (M5Stack AtomS3 Lite) med samme RGB-model.
 
 [LAES_MIG.md](KalorieApp/LAES_MIG.md) beskriver ledninger, sensordriver og
 betjeningsflowet på kortet.
@@ -159,6 +167,35 @@ Værdier og portionsstørrelser kan ændres i
 Energikilder: Mattilsynets Matvaretabellen for
 [æble](https://www.matvaretabellen.no/eple-uspesifisert-ra/) og
 [banan](https://www.matvaretabellen.no/en/banana-raw/), tilgået 17. november 2026.
+
+## Evaluering
+
+Modellen er trænet i Edge Impulse (projekt 1143951, deploy-version 8) som en
+MobileNetV1 med width 0,1 på 96 × 96 RGB-billeder og tre klasser (Baggrund,
+Banan, Æble). Sikkerhedsgrænsen er 60 %.
+
+**Træningsdata.** Datasættet består af 827 billeder fra ECUSTFD, Fruits-360,
+Roboflow og DataCluster Labs. 615 billeder bruges til træning og 164 til test.
+48 billeder er deaktiveret.
+
+**Offline evaluering på testsættet (164 billeder).**
+
+| Model | Korrekte | Nøjagtighed |
+| --- | ---: | ---: |
+| Int8 (den der kører på enheden) | 142 / 164 | 86,6 % |
+| Float32 | 151 / 164 | 92,1 % |
+
+**Live test på ESP32-S3.** Testen brugte int8-RGB-modellen på et M5Stack
+AtomS3 Lite. En telefon sendte 96 × 96 RGB-billeder over det lokale Wi-Fi.
+21 ud af 30 billeder blev genkendt korrekt (70 %), dvs. rigtig label med
+mindst 60 % konfidens. 8 billeder blev forkert klassificeret, og alle 8 blev
+forudsagt som æble. 1 billede var usikkert (en banan med rigtig label, men kun
+49,6 % konfidens). Grænsen afviste altså ingen af de forkerte forudsigelser. Én klassifikation tog ca. 4,7 sekunder. Efter modelkørsel var der
+201.580 bytes fri heap, og den største ledige blok var 155.636 bytes.
+
+**Afgrænsning.** Evalueringen dækker kun modellen. Den samlede vedhængsenhed
+med kameramodul og brugerbetjening er ikke evalueret, og brugervenlighed er
+ikke testet med brugere endnu.
 
 ## Kode og model
 
@@ -192,10 +229,12 @@ Navigation, direkte Gem, annullering og nulstilling er testet med sanitizer.
 **Skærmdesignet er desuden afprøvet på den fysiske skærm og vurderet til at virke
 og se korrekt ud.** Dette blev bekræftet 8. december 2026.
 
-Næste trin er at dokumentere en samlet test på kortet af
-**foto → genkendelse → Afvis/Accepter → korrekt registrering efter genstart**.
-Modelkørsel, fri RAM, knapbetjening under Wi-Fi og gentagne fotos skal kontrolleres
-på udstyret. Serial Monitor (115200 baud) viser modelresultater, fejlkoder,
+Modelkørsel og fri hukommelse er målt i live testen på ESP32-S3
+(se [Evaluering](#evaluering)). Næste trin er at dokumentere en samlet test på
+ESP32-WROOM-32 af
+**foto → genkendelse → Afvis/Accepter → korrekt registrering efter genstart**
+og at evaluere den samlede enhed med kameramodul og brugere. Knapbetjening under
+Wi-Fi og gentagne fotos skal kontrolleres på udstyret. Serial Monitor (115200 baud) viser modelresultater, fejlkoder,
 fri heap og største ledige hukommelsesblok. En modelfejl giver ingen registrering.
 Dato og automatisk dag-/ugeskift er fortsat ikke tilkoblet.
 
